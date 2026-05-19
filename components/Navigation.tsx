@@ -41,12 +41,7 @@ const Navigation: React.FC<NavigationProps> = ({ userRole, onLogout }) => {
         path: "/map",
         label: "Yashil Xarita",
         roles: [UserRole.FARMER, UserRole.ADMIN],
-      },
-      {
-        path: "/dashboard",
-        label: "Statistika",
-        roles: [UserRole.FARMER, UserRole.ADMIN],
-      },
+      }
     ];
 
   return (

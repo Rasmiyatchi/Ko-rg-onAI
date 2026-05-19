@@ -4,27 +4,27 @@ import { Users, Sprout, AlertTriangle, TrendingDown } from "lucide-react";
 const stats = [
   {
     icon: <Users className="w-7 h-7" />,
-    value: "4.5M+",
-    label: "O'zbek fermer xo'jaligi",
-    hint: "Jami maqsadli auditoriya",
+    value: "490K+",
+    label: "ro'yxatdagi xo'jaliklar",
+    hint: "414,341 dehqon + ~75,000 fermer xo'jaligi",
   },
   {
     icon: <Sprout className="w-7 h-7" />,
-    value: "3.5M ga",
-    label: "ekin maydonlari",
-    hint: "Yillik sug'oriladigan yerlar",
+    value: "23M t",
+    label: "meva-sabzavot / yil",
+    hint: "Sabzavot 51%, kartoshka 16%, meva 14%, uzum 8%",
   },
   {
     icon: <AlertTriangle className="w-7 h-7" />,
-    value: "30–40%",
-    label: "hosil yo'qotish",
-    hint: "Kasallik va zararkunandalar ta'siridan",
+    value: "20–30%",
+    label: "hosildan keyingi yo'qotish",
+    hint: "FAO uslubi bo'yicha 22–45% gacha yetadi",
   },
   {
     icon: <TrendingDown className="w-7 h-7" />,
-    value: "~$2B",
+    value: "$1.1–1.7B",
     label: "yillik iqtisodiy zarar",
-    hint: "Soha bo'yicha umumiy yo'qotish",
+    hint: "Yo'qotishlarni kamaytirish potensiali (2024)",
   },
 ];
 
@@ -41,8 +41,10 @@ const MarketStats: React.FC = () => {
             <span className="text-emerald-600 italic">katta muammo oldida</span>
           </h2>
           <p className="text-slate-500 text-lg font-light max-w-2xl mx-auto">
-            Fermerlar har yili o'simlik kasalliklari tufayli milliardlab so'mlik
-            hosil yo'qotadi. Ko'rg'on AI shu muammoni AI orqali hal qilish uchun yaratildi.
+            Fermerlar har yili o'simlik kasalliklari va hosildan keyingi
+            yo'qotishlar tufayli milliardlab dollarlik daromadni boy beradi.
+            Ko'rg'on AI shu muammoni sun'iy intellekt orqali hal qilish uchun
+            yaratildi.
           </p>
         </div>
 
@@ -67,8 +69,10 @@ const MarketStats: React.FC = () => {
           ))}
         </div>
 
-        <p className="text-center text-xs text-slate-400 mt-10 font-medium">
-          Manba: O'zbekiston Davlat Statistika qo'mitasi, UN FAO hisobotlari (2023-2024)
+        <p className="text-center text-xs text-slate-400 mt-10 font-medium max-w-3xl mx-auto leading-relaxed">
+          Manba: O'zbekiston Milliy statistika qo'mitasi (stat.uz, 01.07.2025),
+          UzDaily (2024–2025), FAO va Jahon banki hisobotlari, EastFruit
+          tahlillari.
         </p>
       </div>
     </section>

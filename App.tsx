@@ -9,7 +9,6 @@ import Loading from './components/Loading';
 import AnalysisResultView from './components/AnalysisResult';
 import ErrorView from './components/ErrorView';
 import GreenMap from './components/GreenMap';
-import Dashboard from './components/Dashboard';
 import Database from './components/Database';
 import AgroPharmacy from './components/AgroPharmacy';
 import AIAgronom from './components/AIAgronom';
@@ -87,7 +86,6 @@ const AppContent: React.FC = () => {
           <Route path="/analyzer/result" element={result ? <AnalysisResultView result={result} imageUrl={currentImageUrl} onReset={handleReset} /> : <UploadZone onImageSelected={handleImageSelected} />} />
           <Route path="/analyzer/error" element={<ErrorView message={error} onRetry={() => navigate('/analyzer')} />} />
           <Route path="/map" element={<GreenMap />} />
-          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/database" element={<Database />} />
           <Route path="/pharmacy" element={<AgroPharmacy />} />
           <Route path="/agronom" element={<AIAgronom />} />
@@ -96,7 +94,7 @@ const AppContent: React.FC = () => {
               <div className="bg-white p-10 rounded-[2.5rem] shadow-2xl border border-slate-100 text-center">
                  <h2 className="text-3xl font-black mb-8 font-serif">Platformaga <span className="text-emerald-600">Kirish</span></h2>
                  <button 
-                    onClick={() => {setUserRole(UserRole.FARMER); navigate('/dashboard');}}
+                    onClick={() => {setUserRole(UserRole.FARMER); }}
                     className="w-full py-4 bg-emerald-600 text-white font-black rounded-2xl shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-all font-sans tracking-wide"
                   >
                     Kirish (Demo)

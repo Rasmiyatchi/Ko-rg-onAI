@@ -1,5 +1,3 @@
-import { GoogleGenAI } from "@google/genai";
-
 export interface Message {
   id: string;
   text: string;
@@ -164,33 +162,32 @@ class ChatStore {
     this.notify();
 
     try {
-      const apiKey = process.env.API_KEY || (window as any).process?.env?.API_KEY;
-      if (!apiKey) throw new Error("API kaliti topilmadi");
-
-      const ai = new GoogleGenAI({ apiKey });
-      
       const session = this.sessions.find(s => s.id === currentSessionId)!;
       const historyParts = session.messages.slice(1, -1).map(m => ({
-        role: m.sender === 'user' ? 'user' : 'model',
+        role: (m.sender === 'user' ? 'user' : 'model') as 'user' | 'model',
         parts: [{ text: m.text }]
       }));
 
-      const chat = ai.chats.create({
-        model: "gemini-3-flash-preview",
-        config: {
-          systemInstruction: "Siz Ko'rg'on Ai platformasining tajribali agronomi va o'simlikshunos olimisiz. Fermerlarga qisqa, aniq va foydali maslahatlar bering. Javoblaringiz o'zbek tilida bo'lsin."
-        },
-        history: historyParts.length ? historyParts : [
-          { role: "user", parts: [{ text: "Salom" }] },
-          { role: "model", parts: [{ text: "Assalomu alaykum! Men Ko'rg'on Ai agronomi sifatida fermerlarga professional yordam berishga tayyorman." }] },
-        ],
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, history: historyParts }),
       });
 
-      const result = await chat.sendMessage({ message: text });
-      
+      if (!response.ok) {
+        let serverMessage = `Server xatosi (${response.status})`;
+        try {
+          const data = await response.json();
+          if (data?.error) serverMessage = data.error;
+        } catch { /* not JSON */ }
+        throw new Error(serverMessage);
+      }
+
+      const data = await response.json() as { text: string };
+
       const aiMessage: Message = {
         id: crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).substring(2, 10),
-        text: result.text,
+        text: data.text,
         sender: 'ai',
         timestamp: new Date()
       };

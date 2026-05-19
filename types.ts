@@ -45,7 +45,6 @@ export type AppState =
   | 'RESULT' 
   | 'ERROR' 
   | 'GREEN_MAP' 
-  | 'DASHBOARD' 
   | 'AUTH'
   | 'PHARMACY'
   | 'AI_AGRONOM';

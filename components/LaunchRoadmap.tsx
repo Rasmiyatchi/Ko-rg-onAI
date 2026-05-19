@@ -112,8 +112,10 @@ const LaunchRoadmap: React.FC = () => {
             3 oylik <span className="text-emerald-600 italic">ishga tushirish rejasi</span>
           </h2>
           <p className="text-slate-500 text-lg font-light max-w-2xl mx-auto">
-            Ko'rg'on AI'ni O'zbekiston bo'ylab to'liq ishga tushirish uchun
-            yo'l xaritasi, ma'lumot manbalari va byudjet taqsimoti.
+            O'zbekistonda 490 000 dan ortiq ro'yxatga olingan dehqon va fermer
+            xo'jaliklari mavjud. Ko'rg'on AI ushbu bozorga bosqichma-bosqich
+            kirib borish uchun yo'l xaritasi, ma'lumot manbalari va byudjet
+            taqsimoti.
           </p>
         </div>
 

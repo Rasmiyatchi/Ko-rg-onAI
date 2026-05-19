@@ -23,3 +23,12 @@ dist-ssr/
 *.njsproj
 *.sln
 *.sw?
+
+# Large binary files — keep them out of git (use Drive/Notion for pitch decks etc.)
+*.pdf
+*.psd
+*.sketch
+*.fig
+*.mov
+*.mp4
+*.zip

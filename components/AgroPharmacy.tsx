@@ -1,5 +1,7 @@
 import { ShoppingCart, Search, CheckCircle2, PackageOpen, LucideShoppingCart } from 'lucide-react';
 import React, { useState, useMemo } from 'react';
+import { MEDICINES, CATEGORIES, Medicine } from '../services/medicineStore';
+import OrderModal from './OrderModal';
 
 const StarIcon = ({ filled = true }: { filled?: boolean }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth={1} className={`w-4 h-4 ${filled ? 'text-amber-400' : 'text-slate-300'}`}>
@@ -7,97 +9,10 @@ const StarIcon = ({ filled = true }: { filled?: boolean }) => (
   </svg>
 );
 
-interface Medicine {
-  id: number;
-  name: string;
-  category: string;
-  price: string;
-  priceNumber: number;
-  image: string;
-  description: string;
-  usage: string;
-  rating: number;
-  badge?: string;
-}
-
-const MEDICINES: Medicine[] = [
-  {
-    id: 1,
-    name: "Fungitsid Topaz",
-    category: "Kasalliklarga qarshi",
-    price: "45 000 so'm",
-    priceNumber: 45000,
-    image: "/images/topaz.png",
-    description: "Uzum va olma daraxtlaridagi oidium va parsha kasalliklariga qarshi samarali vosita.",
-    usage: "10 litr suvga 5 ml qo'shib purkaladi.",
-    rating: 4.8,
-    badge: "Ko'p sotilgan"
-  },
-  {
-    id: 2,
-    name: "Insektitsid Karate",
-    category: "Zararkunandalarga qarshi",
-    price: "38 000 so'm",
-    priceNumber: 38000,
-    image: "/images/karate.png",
-    description: "Shira, trips va boshqa so'ruvchi zararkunandalarni tezda yo'q qiladi.",
-    usage: "Hektariga 0.2 litr me'yorida qo'llaniladi.",
-    rating: 4.5
-  },
-  {
-    id: 3,
-    name: "Gerbitsid Uragan",
-    category: "Begona o'tlarga qarshi",
-    price: "95 000 so'm",
-    priceNumber: 95000,
-    image: "/images/uragan.png",
-    description: "Barcha turdagi begona o'tlarni ildizi bilan qurituvchi kuchli vosita.",
-    usage: "O'simliklar o'suv davrida qo'llaniladi.",
-    rating: 4.9,
-    badge: "Yangi"
-  },
-  {
-    id: 4,
-    name: "Biostimulyator Gummat",
-    category: "O'g'itlar",
-    price: "25 000 so'm",
-    priceNumber: 25000,
-    image: "/images/gummat.png",
-    description: "O'simliklarning o'sishini tezlashtiradi va immunitetini oshiradi.",
-    usage: "Har 10 kunda bir marta bargdan oziqlantiriladi.",
-    rating: 4.7
-  },
-  {
-    id: 5,
-    name: "Mis kuporosi",
-    category: "Kasalliklarga qarshi",
-    price: "15 000 so'm",
-    priceNumber: 15000,
-    image: "/images/miskuporosi.png",
-    description: "Zamburug'li kasalliklarning oldini olish uchun klassik vosita.",
-    usage: "Kuzda va erta bahorda daraxtlarga ishlov berish uchun.",
-    rating: 4.6,
-    badge: "Chegirma: 10%"
-  },
-  {
-    id: 6,
-    name: "Nitroammofoska",
-    category: "O'g'itlar",
-    price: "8 000 so'm/kg",
-    priceNumber: 8000,
-    image: "/images/nitroammofoska.png",
-    description: "Azot, fosfor va kaliyli kompleks o'g'it. Barcha ekinlar uchun.",
-    usage: "Ekishdan oldin tuproqqa solinadi.",
-    rating: 4.8
-  }
-];
-
-const CATEGORIES = ['Barchasi', 'Kasalliklarga qarshi', 'Zararkunandalarga qarshi', "O'g'itlar", "Begona o'tlarga qarshi"];
-
 const AgroPharmacy: React.FC = () => {
   const [filter, setFilter] = useState('Barchasi');
   const [searchQuery, setSearchQuery] = useState('');
-  const [addedItems, setAddedItems] = useState<number[]>([]);
+  const [orderingMedicine, setOrderingMedicine] = useState<Medicine | null>(null);
 
   const filteredMedicines = useMemo(() => {
     let result = MEDICINES;
@@ -106,20 +21,13 @@ const AgroPharmacy: React.FC = () => {
     }
     if (searchQuery.trim()) {
       const lowerQuery = searchQuery.toLowerCase();
-      result = result.filter(m => 
-        m.name.toLowerCase().includes(lowerQuery) || 
+      result = result.filter(m =>
+        m.name.toLowerCase().includes(lowerQuery) ||
         m.description.toLowerCase().includes(lowerQuery)
       );
     }
     return result;
   }, [filter, searchQuery]);
-
-  const handleAddToCart = (id: number) => {
-    setAddedItems(prev => [...prev, id]);
-    setTimeout(() => {
-      setAddedItems(prev => prev.filter(itemId => itemId !== id));
-    }, 2000);
-  };
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans pb-24">
@@ -261,8 +169,8 @@ const AgroPharmacy: React.FC = () => {
                     </p>
                   </div>
 
-                  {/* Price & Cart Actions */}
-                  <div className="flex items-center justify-between pt-2">
+                  {/* Price & Order Actions */}
+                  <div className="flex items-center justify-between pt-2 gap-3">
                     <div>
                       <span className="text-2xl font-black text-slate-900 tracking-tight font-serif drop-shadow-sm">
                         {medicine.price.split(' ')[0]}
@@ -270,22 +178,13 @@ const AgroPharmacy: React.FC = () => {
                       <span className="text-xs font-bold text-slate-400 ml-1 uppercase">{medicine.price.split(' ').slice(1).join(' ')}</span>
                     </div>
 
-                    <button 
-                      onClick={() => handleAddToCart(medicine.id)}
-                      disabled={addedItems.includes(medicine.id)}
-                      className={`relative overflow-hidden w-14 h-14 flex items-center justify-center rounded-[1.25rem] transition-all duration-300 shadow-md ${
-                        addedItems.includes(medicine.id)
-                          ? 'bg-emerald-500 text-white scale-95 shadow-none'
-                          : 'bg-slate-900 text-white hover:bg-emerald-600 hover:-translate-y-1 hover:shadow-emerald-600/30'
-                      }`}
-                      title="Savatga qo'shish"
+                    <button
+                      onClick={() => setOrderingMedicine(medicine)}
+                      className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-slate-900 text-white text-sm font-black hover:bg-emerald-600 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-600/30 transition-all"
+                      title="Buyurtma berish"
                     >
-                      <div className={`transition-transform duration-300 absolute ${addedItems.includes(medicine.id) ? 'scale-0 blur-sm' : 'scale-100 blur-0'}`}>
-                        <ShoppingCart className="w-5 h-5" />
-                      </div>
-                      <div className={`absolute inset-0 flex items-center justify-center transition-all duration-300 ${addedItems.includes(medicine.id) ? 'scale-100 opacity-100' : 'scale-50 opacity-0'}`}>
-                        <CheckCircle2 className="w-6 h-6" />
-                      </div>
+                      <ShoppingCart className="w-4 h-4" />
+                      Buyurtma
                     </button>
                   </div>
                 </div>
@@ -308,6 +207,13 @@ const AgroPharmacy: React.FC = () => {
           </div>
         )}
       </div>
+
+      {orderingMedicine && (
+        <OrderModal
+          medicine={orderingMedicine}
+          onClose={() => setOrderingMedicine(null)}
+        />
+      )}
     </div>
   );
 };

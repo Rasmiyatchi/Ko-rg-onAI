@@ -3,7 +3,6 @@ import Pricing from './Pricing';
 import LaunchRoadmap from './LaunchRoadmap';
 import MarketStats from './MarketStats';
 import Comparison from './Comparison';
-import Testimonials from './Testimonials';
 import FAQ from './FAQ';
 
 interface LandingProps {
@@ -185,22 +184,22 @@ const Landing: React.FC<LandingProps> = ({ onStart }) => {
         </div>
       </section>
 
-      {/* Partners/Logos Section */}
+      {/* Methodology / Data Sources Section */}
       <section className="py-12 bg-white relative z-10 overflow-hidden shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-           <p className="text-center text-sm font-bold text-slate-400 uppercase tracking-widest mb-8">Zamonaviy Texnologiyalar Asosida</p>
-           <div className="flex flex-wrap justify-center items-center gap-10 md:gap-20 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
-              <span className="text-2xl md:text-3xl font-black font-serif text-slate-800 flex items-center gap-3">
-                <svg className="w-8 h-8 md:w-10 md:h-10 text-blue-500" viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-1.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg> 
-                Google Gemini
+           <p className="text-center text-sm font-bold text-slate-400 uppercase tracking-widest mb-8">Ishonchli texnologiya va ma'lumot manbalari</p>
+           <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-70 hover:opacity-100 transition-all duration-500">
+              <span className="text-lg md:text-xl font-black font-serif text-slate-800 flex items-center gap-2">
+                <svg className="w-6 h-6 md:w-7 md:h-7 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 3v18h18" /><path strokeLinecap="round" strokeLinejoin="round" d="M7 14l4-4 4 4 5-5" /></svg>
+                stat.uz
               </span>
-              <span className="text-xl md:text-2xl font-black font-serif text-slate-800 flex items-center gap-2">
-                <svg className="w-6 h-6 md:w-8 md:h-8 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" /></svg> 
-                Agro AI
+              <span className="text-lg md:text-xl font-black font-serif text-slate-800 flex items-center gap-2">
+                <svg className="w-6 h-6 md:w-7 md:h-7 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><circle cx="12" cy="12" r="9" /><path strokeLinecap="round" d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" /></svg>
+                FAO
               </span>
-              <span className="text-xl md:text-2xl font-black font-serif text-slate-800 flex items-center gap-2">
-                <svg className="w-6 h-6 md:w-8 md:h-8 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg> 
-                Xolis Xizmat
+              <span className="text-lg md:text-xl font-black font-serif text-slate-800 flex items-center gap-2">
+                <svg className="w-6 h-6 md:w-7 md:h-7 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l7-3 7 3z" /></svg>
+                EastFruit
               </span>
            </div>
         </div>
@@ -315,8 +314,6 @@ const Landing: React.FC<LandingProps> = ({ onStart }) => {
       {/* Pricing Section */}
       <Pricing />
 
-      {/* Testimonials Section */}
-      <Testimonials />
 
       {/* Launch Roadmap Section */}
       <LaunchRoadmap />
@@ -348,12 +345,12 @@ const Landing: React.FC<LandingProps> = ({ onStart }) => {
                  
                  <div className="grid grid-cols-2 gap-4 w-full lg:w-auto shrink-0 mt-8 lg:mt-0">
                     <div className="bg-emerald-800/40 backdrop-blur-md p-6 md:p-8 rounded-[2rem] border border-emerald-700/50 text-center transform transition-transform hover:-translate-y-1 hover:bg-emerald-800/60 shadow-lg">
-                       <p className="text-4xl md:text-5xl font-black text-white mb-2 font-serif">150+</p>
-                       <p className="text-emerald-200 text-[11px] md:text-sm font-bold tracking-widest uppercase mt-4">Kasallik Databazasi</p>
+                       <p className="text-4xl md:text-5xl font-black text-white mb-2 font-serif">490K+</p>
+                       <p className="text-emerald-200 text-[11px] md:text-sm font-bold tracking-widest uppercase mt-4">Ro'yxatdagi xo'jaliklar</p>
                     </div>
                     <div className="bg-emerald-800/40 backdrop-blur-md p-6 md:p-8 rounded-[2rem] border border-emerald-700/50 text-center transform translate-y-6 transition-transform hover:-translate-y-1 hover:bg-emerald-800/60 shadow-lg">
-                       <p className="text-4xl md:text-5xl font-black text-white mb-2 font-serif">98%</p>
-                       <p className="text-emerald-200 text-[11px] md:text-sm font-bold tracking-widest uppercase mt-4">Topish Aniqligi</p>
+                       <p className="text-4xl md:text-5xl font-black text-white mb-2 font-serif">$1.1B+</p>
+                       <p className="text-emerald-200 text-[11px] md:text-sm font-bold tracking-widest uppercase mt-4">Yillik zarar potensiali</p>
                     </div>
                  </div>
               </div>
