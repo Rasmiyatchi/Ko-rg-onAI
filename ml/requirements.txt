@@ -1,0 +1,11 @@
+# Training runs on a GPU machine (Colab / Kaggle / rented GPU). Inference in production is ONNX on CPU.
+# CPU-only install for smoke tests:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.3
+torchvision>=0.18
+timm>=1.0
+numpy>=1.26
+pillow>=10.4
+onnx>=1.16
+onnxruntime>=1.18
+pyyaml>=6.0
+pytest>=8  # ml/tests

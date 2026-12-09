@@ -1,0 +1,149 @@
+dataset_id,source_class,crop_id,disease_id,is_healthy,keep,note
+plantvillage,Apple___Apple_scab,apple,apple-scab,0,1,
+plantvillage,Apple___Black_rot,apple,apple-black-rot,0,1,
+plantvillage,Apple___Cedar_apple_rust,apple,apple-rust,0,1,Gymnosporangium; Toshkentda uchraydimi — agronom
+plantvillage,Apple___healthy,apple,apple-healthy,1,1,
+plantvillage,Blueberry___healthy,,,1,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantvillage,Cherry_(including_sour)___Powdery_mildew,cherry,,0,0,katalogda cherry-powdery-mildew yo'q; sinf gilos va olchani aralashtirgan — agronom qaror qiladi
+plantvillage,Cherry_(including_sour)___healthy,cherry,cherry-healthy,1,1,gilos va olcha aralash (including sour) — agronom tasdiqlasin
+plantvillage,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,,,0,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantvillage,Corn_(maize)___Common_rust_,,,0,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantvillage,Corn_(maize)___Northern_Leaf_Blight,,,0,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantvillage,Corn_(maize)___healthy,,,1,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantvillage,Grape___Black_rot,grape,grape-black-rot,0,1,
+plantvillage,Grape___Esca_(Black_Measles),grape,grape-esca,0,1,
+plantvillage,Grape___Leaf_blight_(Isariopsis_Leaf_Spot),grape,grape-leaf-blight,0,1,
+plantvillage,Grape___healthy,grape,grape-healthy,1,1,
+plantvillage,Orange___Haunglongbing_(Citrus_greening),,,0,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantvillage,Peach___Bacterial_spot,,,0,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantvillage,Peach___healthy,,,1,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantvillage,"Pepper,_bell___Bacterial_spot",pepper,pepper-bacterial-blight,0,1,Xanthomonas — katalogda 'bacterial blight' nomi bilan; agronom tasdiqlasin
+plantvillage,"Pepper,_bell___healthy",pepper,pepper-healthy,1,1,
+plantvillage,Potato___Early_blight,potato,potato-early-blight,0,1,
+plantvillage,Potato___Late_blight,potato,potato-late-blight,0,1,
+plantvillage,Potato___healthy,potato,potato-healthy,1,1,
+plantvillage,Raspberry___healthy,,,1,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantvillage,Soybean___healthy,,,1,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantvillage,Strawberry___healthy,,,1,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantvillage,Squash___Powdery_mildew,,,0,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantvillage,Strawberry___Leaf_scorch,,,0,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantvillage,Tomato___Bacterial_spot,tomato,tomato-bacterial-spot,0,1,
+plantvillage,Tomato___Early_blight,tomato,tomato-early-blight,0,1,
+plantvillage,Tomato___Late_blight,tomato,tomato-late-blight,0,1,
+plantvillage,Tomato___Leaf_Mold,tomato,tomato-leaf-mold,0,1,
+plantvillage,Tomato___Septoria_leaf_spot,tomato,tomato-septoria-leaf-spot,0,1,
+plantvillage,Tomato___Spider_mites Two-spotted_spider_mite,tomato,tomato-spider-mite,0,1,
+plantvillage,Tomato___Target_Spot,tomato,tomato-target-spot,0,1,
+plantvillage,Tomato___Tomato_Yellow_Leaf_Curl_Virus,tomato,tomato-yellow-leaf-curl-virus,0,1,
+plantvillage,Tomato___Tomato_mosaic_virus,tomato,tomato-mosaic-virus,0,1,
+plantvillage,Tomato___healthy,tomato,tomato-healthy,1,1,
+plantdoc,Apple Scab Leaf,apple,apple-scab,0,1,papka nomi verify bilan tasdiqlansin
+plantdoc,Apple leaf,apple,apple-healthy,1,1,PlantDoc 'X leaf' = sog'lom; papka nomi verify bilan tasdiqlansin
+plantdoc,Apple rust leaf,apple,apple-rust,0,1,papka nomi verify bilan tasdiqlansin
+plantdoc,Bell_pepper leaf,pepper,pepper-healthy,1,1,papka nomi verify bilan tasdiqlansin
+plantdoc,Bell_pepper leaf spot,pepper,pepper-bacterial-blight,0,1,'leaf spot' turi aniq emas — agronom tasdiqlasin; papka nomi verify bilan tasdiqlansin
+plantdoc,Cherry leaf,cherry,cherry-healthy,1,1,papka nomi verify bilan tasdiqlansin
+plantdoc,Potato leaf,potato,potato-healthy,1,1,papka nomi verify bilan tasdiqlansin
+plantdoc,Potato leaf early blight,potato,potato-early-blight,0,1,papka nomi verify bilan tasdiqlansin
+plantdoc,Potato leaf late blight,potato,potato-late-blight,0,1,papka nomi verify bilan tasdiqlansin
+plantdoc,Tomato leaf,tomato,tomato-healthy,1,1,papka nomi verify bilan tasdiqlansin
+plantdoc,Tomato Early blight leaf,tomato,tomato-early-blight,0,1,papka nomi verify bilan tasdiqlansin
+plantdoc,Tomato Septoria leaf spot,tomato,tomato-septoria-leaf-spot,0,1,papka nomi verify bilan tasdiqlansin
+plantdoc,Tomato leaf bacterial spot,tomato,tomato-bacterial-spot,0,1,papka nomi verify bilan tasdiqlansin
+plantdoc,Tomato leaf late blight,tomato,tomato-late-blight,0,1,papka nomi verify bilan tasdiqlansin
+plantdoc,Tomato leaf mosaic virus,tomato,tomato-mosaic-virus,0,1,papka nomi verify bilan tasdiqlansin
+plantdoc,Tomato leaf yellow virus,tomato,tomato-yellow-leaf-curl-virus,0,1,'yellow virus' = TYLCV deb taxmin — agronom tasdiqlasin; papka nomi verify bilan tasdiqlansin
+plantdoc,Tomato mold leaf,tomato,tomato-leaf-mold,0,1,papka nomi verify bilan tasdiqlansin
+plantdoc,Tomato two spotted spider mites leaf,tomato,tomato-spider-mite,0,1,papka nomi verify bilan tasdiqlansin
+plantdoc,grape leaf,grape,grape-healthy,1,1,papka nomi verify bilan tasdiqlansin
+plantdoc,grape leaf black rot,grape,grape-black-rot,0,1,papka nomi verify bilan tasdiqlansin
+plantdoc,Blueberry leaf,,,1,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantdoc,Peach leaf,,,1,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantdoc,Raspberry leaf,,,1,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantdoc,Soyabean leaf,,,1,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantdoc,Strawberry leaf,,,1,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantdoc,Corn Gray leaf spot,,,0,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantdoc,Corn leaf blight,,,0,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantdoc,Corn rust leaf,,,0,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantdoc,Squash Powdery mildew leaf,,,0,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+cherryleaf-kg,chirish,cherry,cherry-monilia,0,1,mahalliy atama 'Chirish' (qo'ng'ir chirish); gilos/olcha — agronom tasdiqlasin
+cherryleaf-kg,sarik,cherry,cherry-chlorosis,0,1,"mahalliy atama 'Sarik' (xloroz) — yuqumli emas, fiziologik"
+cherryleaf-kg,soglom,cherry,cherry-healthy,1,1,mahalliy atama 'Soglom'
+cherryleaf-kg,teshik,cherry,cherry-shot-hole,0,1,mahalliy atama 'Teshik' (klyasterosporioz)
+potato-holeta,Healthy,potato,potato-healthy,1,1,
+potato-holeta,Late Blight,potato,potato-late-blight,0,1,
+cotton-5class,Alternaria Leaf Spot,cotton,,0,0,"alternarioz: ensiklopediyada yo'q — agronom: Toshkentda uchraydimi, katalogga qo'shilsinmi?"
+cotton-5class,Bacterial Blight,cotton,cotton-gummosis,0,1,Xanthomonas — katalogda 'Gommoz (bakterioz)'
+cotton-5class,Fusarium Wilt,cotton,,0,0,"fuzarioz so'lish: ensiklopediyada yo'q — agronom: Toshkentda uchraydimi, katalogga qo'shilsinmi?"
+cotton-5class,Healthy Leaf,cotton,cotton-healthy,1,1,
+cotton-5class,Verticillium Wilt,cotton,cotton-verticillium-wilt,0,1,
+cotton-severity,bacterial blight,cotton,cotton-gummosis,0,1,og'irlik darajalari (mild/moderate/critical) birlashtirildi
+cotton-severity,curl virus,cotton,,0,0,"barg buralish virusi (CLCuV) — asosan Janubiy Osiyoda; ensiklopediyada yo'q — agronom: Toshkentda uchraydimi, katalogga qo'shilsinmi?"
+cotton-severity,fussarium wilt,cotton,,0,0,"fuzarioz so'lish: ensiklopediyada yo'q — agronom: Toshkentda uchraydimi, katalogga qo'shilsinmi?"
+cotton-severity,healthy,cotton,cotton-healthy,1,1,
+eggplant-curated,Healthy,eggplant,eggplant-healthy,1,1,
+eggplant-curated,Insect_Pest,eggplant,,0,0,zararkunanda turi ko'rsatilmagan (umumiy sinf)
+eggplant-curated,Leaf_Spot,eggplant,,0,0,"barg dog'lanishi (qo'zg'atuvchi ko'rsatilmagan): ensiklopediyada yo'q — agronom: Toshkentda uchraydimi, katalogga qo'shilsinmi?"
+eggplant-curated,Mosaic_Virus,eggplant,,0,0,"mozaika virusi: ensiklopediyada yo'q — agronom: Toshkentda uchraydimi, katalogga qo'shilsinmi?"
+eggplant-curated,Small_Leaf,eggplant,,0,0,"mayda barglilik (fitoplazma): ensiklopediyada yo'q — agronom: Toshkentda uchraydimi, katalogga qo'shilsinmi?"
+eggplant-curated,White_Mold,eggplant,,0,0,"oq chirish (Sclerotinia): ensiklopediyada yo'q — agronom: Toshkentda uchraydimi, katalogga qo'shilsinmi?"
+eggplant-curated,Wilt,eggplant,,0,0,so'lish turi ko'rsatilmagan (Bangladeshda ko'pincha bakterial Ralstonia) — vertitsillyozga tenglashtirilmadi
+plantvillage,Background_without_leaves,,,0,0,"barg yo'q fon rasmlari (Mendeley nusxasidagi qo'shimcha sinf)"
+tomato-dil,Bacterial Spot,tomato,tomato-bacterial-spot,0,1,
+tomato-dil,Cercospora leaf mold,tomato,,0,0,qora barg mog'ori (Pseudocercospora fuligena) — tomato-leaf-mold (Passalora fulva) emas; ensiklopediyada yo'q — agronom: katalogga qo'shilsinmi?
+tomato-dil,Early Blight,tomato,tomato-early-blight,0,1,
+tomato-dil,Healthy,tomato,tomato-healthy,1,1,
+tomato-dil,Insect Damage,tomato,,0,0,hasharot shikasti (turi ko'rsatilmagan)
+tomato-dil,Late Blight,tomato,tomato-late-blight,0,1,
+tomato-dil,Leaf Miner,tomato,,0,0,mina qiluvchi (Tuta absoluta bo'lishi mumkin — O'zbekistonda muhim zararkunanda); ensiklopediyada yo'q — agronom: katalogga qo'shilsinmi?
+tomato-dil,Leaf Mold,tomato,tomato-leaf-mold,0,1,
+tomato-dil,Spider Mites,tomato,tomato-spider-mite,0,1,
+tomato-dil,Tomato Leaf Curl Virus,tomato,tomato-yellow-leaf-curl-virus,0,1,begomovirus (ToLCV/TYLCV) — belgilari bir xil; agronom tasdiqlasin
+potato-uncontrolled,Bacteria,potato,,0,0,bakterial kasalliklar: umumiy sinf (qo'zg'atuvchi turi ko'rsatilmagan) — bitta kasallikka tenglashtirib bo'lmaydi
+potato-uncontrolled,Fungi,potato,,0,0,zamburug' kasalliklari (alternarioz va boshqalar aralash): umumiy sinf (qo'zg'atuvchi turi ko'rsatilmagan) — bitta kasallikka tenglashtirib bo'lmaydi
+potato-uncontrolled,Healthy,potato,potato-healthy,1,1,
+potato-uncontrolled,Nematode,potato,,0,0,nematoda: umumiy sinf (qo'zg'atuvchi turi ko'rsatilmagan) — bitta kasallikka tenglashtirib bo'lmaydi
+potato-uncontrolled,Pest,potato,,0,0,zararkunandalar (Kolorado qo'ng'izi va boshqalar aralash): umumiy sinf (qo'zg'atuvchi turi ko'rsatilmagan) — bitta kasallikka tenglashtirib bo'lmaydi
+potato-uncontrolled,Phytopthora,potato,potato-late-blight,0,1,Phytophthora infestans = kech fitoftoroz
+potato-uncontrolled,Virus,potato,,0,0,viruslar (PVY va boshqalar aralash): umumiy sinf (qo'zg'atuvchi turi ko'rsatilmagan) — bitta kasallikka tenglashtirib bo'lmaydi
+cucumber-bd,Anthracnose,cucumber,,0,0,antraknoz: ensiklopediyada yo'q — agronom: katalogga qo'shilsinmi?
+cucumber-bd,Bacterial Wilt,cucumber,,0,0,bakterial so'lish (Erwinia tracheiphila) — cucumber-bacterial-blight (burchakli dog'lanish) emas; ensiklopediyada yo'q — agronom: katalogga qo'shilsinmi?
+cucumber-bd,Belly Rot,cucumber,,0,0,"meva chirishi (meva rasmi, barg emas)"
+cucumber-bd,Downy Mildew,cucumber,cucumber-downy-mildew,0,1,
+cucumber-bd,Fresh Cucumber,cucumber,,1,0,sog'lom meva rasmi — barg tashxisi uchun emas
+cucumber-bd,Fresh Leaf,cucumber,cucumber-healthy,1,1,
+cucumber-bd,Gummy Stem Blight,cucumber,,0,0,poya yelimli chirishi (Didymella): ensiklopediyada yo'q — agronom: katalogga qo'shilsinmi?
+cucumber-bd,Pythium Fruit Rot,cucumber,,0,0,"meva chirishi (meva rasmi, barg emas)"
+plantvillage,Cherry___healthy,cherry,cherry-healthy,1,1,"Mendeley nusxasidagi nom; asl sinf 'Cherry_(including_sour)' — gilos va olcha aralash, agronom tasdiqlasin"
+plantvillage,Cherry___Powdery_mildew,cherry,,0,0,katalogda cherry-powdery-mildew yo'q; agronom qaror qiladi
+plantvillage,Corn___Cercospora_leaf_spot Gray_leaf_spot,,,0,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantvillage,Corn___Common_rust,,,0,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantvillage,Corn___healthy,,,1,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+plantvillage,Corn___Northern_Leaf_Blight,,,0,0,loyiha ekinlari ro'yxatida yo'q (TZ 4)
+grape-gvlid,Black rot,grape,grape-black-rot,0,1,
+grape-gvlid,esca,grape,grape-esca,0,1,
+grape-gvlid,healthy,grape,grape-healthy,1,1,
+grape-gvlid,leaf blight,grape,grape-leaf-blight,0,1,Isariopsis (Pseudocercospora vitis) barg dog'lanishi
+wheat-ethiopia,Healthy,wheat,wheat-healthy,1,1,
+wheat-ethiopia,septoria,wheat,wheat-septoria,0,1,
+wheat-ethiopia,stripe_rust,wheat,wheat-yellow-rust,0,1,stripe rust = sariq zang (Puccinia striiformis)
+wheat-iari-rust,control,wheat,wheat-healthy,1,1,IARI tajribasidagi nazorat (sog'lom) barglar
+wheat-iari-rust,diseased,wheat,wheat-leaf-rust,0,1,qo'ng'ir (barg) zang — Puccinia triticina
+cotton-sarcld,Bacterial Blight,cotton,cotton-gummosis,0,1,Xanthomonas — katalogda 'Gommoz (bakterioz)'
+cotton-sarcld,Curl Virus,cotton,,0,0,barg buralish virusi (CLCuV) — asosan Janubiy Osiyoda; ensiklopediyada yo'q — agronom: katalogga qo'shilsinmi?
+cotton-sarcld,Healthy Leaf,cotton,cotton-healthy,1,1,
+cotton-sarcld,Herbicide Growth Damage,cotton,,0,0,gerbitsid shikasti (fiziologik): ensiklopediyada yo'q — agronom: katalogga qo'shilsinmi?
+cotton-sarcld,Leaf Hopper Jassids,cotton,,0,0,jassid (sikadka): ensiklopediyada yo'q — agronom: katalogga qo'shilsinmi?
+cotton-sarcld,Leaf Redding,cotton,,0,0,barg qizarishi (oziqlanish/stress): ensiklopediyada yo'q — agronom: katalogga qo'shilsinmi?
+cotton-sarcld,Leaf Variegation,cotton,,0,0,barg ola-bulaligi: ensiklopediyada yo'q — agronom: katalogga qo'shilsinmi?
+grape-dil,Black_Rot,grape,grape-black-rot,0,1,
+grape-dil,Brown_Spot,grape,,0,0,"'brown spot' qo'zg'atuvchisi ko'rsatilmagan (Isariopsis/antraknoz?) — agronom aniqlasin, keyin grape-leaf-blight ga bog'lash mumkin"
+grape-dil,Downy_Mildew,grape,grape-downy-mildew,0,1,uzum soxta un-shudringi uchun yagona ochiq manba
+grape-dil,Mites_Disease,grape,,0,0,"kana turi ko'rsatilmagan (erinoz kanasi Colomerus vitis bo'lishi mumkin, o'rgimchakkana emas) — agronom aniqlasin"
+grape-dil,Healthy_Leaves,grape,grape-healthy,1,1,
+tomato-pakistan,Tomato_Early_blight_leaf,tomato,tomato-early-blight,0,1,
+tomato-pakistan,Tomato_Healthy_leaf,tomato,tomato-healthy,1,1,
+tomato-pakistan,Tomato_Septoria_leaf_spot,tomato,tomato-septoria-leaf-spot,0,1,
+tomato-pakistan,Tomato_leaf_late_blight,tomato,tomato-late-blight,0,1,
+tomato-pakistan,Tomato_leaf_yellow_curl_virus,tomato,tomato-yellow-leaf-curl-virus,0,1,
+tomato-pakistan,Tomato_mold_leaf,tomato,tomato-leaf-mold,0,1,

@@ -1,0 +1,3 @@
+"""Ko'rg'on AI backend."""
+
+__version__ = "0.4.0"

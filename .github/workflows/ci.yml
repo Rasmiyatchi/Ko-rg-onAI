@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: korgon
+          POSTGRES_USER: korgon
+          POSTGRES_PASSWORD: korgon
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U korgon" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: ruff check app tests
+      - run: pytest
+      - name: migrations apply cleanly on PostgreSQL and match the models
+        env:
+          DATABASE_URL: postgresql+psycopg://korgon:korgon@localhost:5432/korgon
+        run: |
+          alembic upgrade head
+          alembic check
+          python -m app.seed
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: node scripts/i18n.mjs --check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx vite build
+
+  ml-data:
+    # dataset pipeline (KORGON_DATASETS_TZ): licence gate, field_test isolation, dedup, fetch — no GPU, no downloads
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "numpy>=1.26" "pillow>=10.4" "pyyaml>=6" pytest ruff
+      - run: ruff check ml --config backend/pyproject.toml
+      - run: pytest -q ml/tests
+      - name: manifest and taxonomy are valid
+        run: |
+          python ml/scripts/fetch_datasets.py --list
+          python ml/scripts/fetch_datasets.py --dry-run

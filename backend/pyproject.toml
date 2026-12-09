@@ -1,0 +1,53 @@
+[project]
+name = "korgon-backend"
+version = "0.4.0"
+description = "Ko'rg'on AI backend: diagnosis, encyclopedia, agronomist panel, agro-pharmacy"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "sqlalchemy>=2.0.30",
+    "alembic>=1.13",
+    "psycopg[binary]>=3.2",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "python-multipart>=0.0.9",
+    "pyjwt>=2.8",
+    "pillow>=10.4",
+    "numpy>=1.26",
+    "redis>=5.0",
+    "rq>=1.16",
+    "google-genai>=1.0",
+    "httpx>=0.27",
+    "onnxruntime>=1.18",
+]
+
+[project.optional-dependencies]
+s3 = ["boto3>=1.34"]
+dev = [
+    "pytest>=8.2",
+    "ruff>=0.5",
+    "onnx>=1.16",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["prompts/*.txt", "seed/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008"]

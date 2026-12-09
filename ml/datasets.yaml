@@ -1,0 +1,324 @@
+# Ko'rg'on AI — dataset manifest (KORGON_DATASETS_TZ). O'zgartirishlar PR orqali.
+#
+# Maydonlar (skriptlar shu sxemani tekshiradi — xato bo'lsa aniq xabar chiqadi):
+#   id               kichik lotin harf / raqam / - _ .      (papka: ml/data/raw/<id>/)
+#   name, page       nomi va sahifasi (qo'lda yuklash ko'rsatmasi shu sahifaga yuboradi)
+#   tier             A (toza) | B (tasdiqlash kerak, docs/LICENSE_REVIEW.md) | C (o'qitishga HECH QACHON)
+#   license          manba sahifasi/API'dan o'qilgan litsenziya; o'qilmagan bo'lsa: unknown   (0-qoida, 5-band)
+#   license_url      litsenziya matni sahifasi — fetch uning snapshotini LICENSE_SNAPSHOT.* ga saqlaydi
+#   commercial_use   yes | no | unknown
+#   type             url | git | hf | kaggle | mendeley | manual
+#   fetch            auto | manual
+#   url + md5        (type url) yoki files: [{url, md5|sha256, name}]
+#   git_url, commit, sparse          (type git)
+#   repo, revision, allow_patterns   (type hf)
+#   kaggle: owner/slug | kaggle_competition: name, mirror: <HF repo>     (type kaggle)
+#   mendeley_id, mendeley_version    (type mendeley: litsenziya va har faylning sha256 si Mendeley API'dan;
+#                                     nomida "augment" bo'lgan arxivlar yuklanmaydi; allow_patterns = fayl nomlari)
+#   images           manbada e'lon qilingan rasm soni (verify farqni ko'rsatadi)
+#   domain           lab | field   (lab = faqat pretrain, 2-qoida)
+#   include/exclude  olinadigan / tashlanadigan yo'llar (glob). Augment papkalari baribir olinmaydi (4-qoida)
+#   labels           folder (standart) yoki {source: csv, csv: train.csv, image_col, label_col | onehot: [...], image_dir, ext}
+#   review_question  tier B uchun egasiga aniq savol (DATASETS.md ga chiqadi)
+#
+# 2026-12-02: egasining asl datasets.yaml fayli kelmagan; bu ro'yxatni Claude Code tuzdi. Har bir litsenziya
+# manbaning o'zidan o'qilgan (Mendeley public API `data_licence`, GitHub API, Zenodo API, HF API) va
+# LICENSE_SNAPSHOT.* ga saqlanadi. Tier A = CC0 / CC BY 4.0, rasmlarni mualliflar o'zi olgan.
+
+datasets:
+  # ------------------------------------------------------------------ laboratoriya (faqat pretrain)
+  - id: plantvillage
+    name: PlantVillage (Hughes & Salathé) — augmentatsiyasiz nusxa (Arun Pandian & Gopal, Mendeley)
+    page: https://data.mendeley.com/datasets/tywbtsjrjv/1
+    tier: A
+    license: CC0-1.0            # Mendeley API data_licence (2026-12-02)
+    commercial_use: yes
+    type: mendeley
+    fetch: auto
+    mendeley_id: tywbtsjrjv
+    mendeley_version: 1
+    allow_patterns: ["Plant_leaf_diseases_dataset_without_augmentation.zip"]
+    images: 55448
+    domain: lab
+    crops: [apple, cherry, grape, pepper, potato, tomato]
+    notes: >-
+      Laboratoriya rasmlari (bir xil fon) — faqat pretrain. GitHub asl reposida (spMohanty/PlantVillage-Dataset)
+      LICENSE fayli yo'q; Mendeley nusxasi CC0 1.0 bilan e'lon qilingan (TFDS ham shu nusxani ishlatadi).
+      "Background_without_leaves" sinfi olinmaydi (keep=0).
+
+  # ------------------------------------------------------------------ dala rasmlari — Tier A (CC BY 4.0)
+  - id: cherryleaf-kg
+    name: "CherryLeaf-KG: Four-Class Cherry Leaf Disease Image Dataset with Uzbek Labels"
+    page: https://data.mendeley.com/datasets/wp3b6pz9gc/3
+    tier: A
+    license: CC-BY-4.0
+    commercial_use: yes
+    type: mendeley
+    fetch: auto
+    mendeley_id: wp3b6pz9gc
+    mendeley_version: 3
+    allow_patterns: ["CherryLeaf-KG.zip"]   # sahifadagi alohida "Копия ..." fayllar — zip ichidagi rasmlarning nusxasi
+    exclude: ["*/* - */*"]   # arxivda o'sha 400 surat ikkinchi marta, kesib kattalashtirilgan holda ("Chirish - Rot (...)") — sizib o'tmasin
+    images: 400
+    domain: field
+    crops: [cherry]
+    notes: >-
+      Uch-Qo'rg'on qishlog'i (Qadamjoy, Botken, Qirg'iziston), iyul, 3 ta bog'. Sinflar o'zbekcha (mahalliy atamalar):
+      Sarik (xloroz), Teshik (teshikli dog'lanish), Chirish (monilioz chirishi), Soglom — ensiklopediya nomlari uchun manba.
+
+  - id: grape-gvlid
+    name: "GVLiD: GrapeVine Leaf identification of the Diseases"
+    page: https://data.mendeley.com/datasets/wkymf8bhcg/5
+    tier: A
+    license: CC-BY-4.0
+    commercial_use: yes
+    type: mendeley
+    fetch: auto
+    mendeley_id: wkymf8bhcg
+    mendeley_version: 5
+    images: 3477
+    domain: field
+    crops: [grape]
+    notes: Dala rasmlari, 4 sinf (Healthy, Black rot, Esca, Leaf blight), 1080x1080.
+
+  - id: grape-dil
+    name: Grape Leaf dataset for leaf Health Classification and Disease Detection (Anan & Mojumdar)
+    page: https://data.mendeley.com/datasets/378c69nwk5/1
+    tier: A
+    license: CC-BY-4.0
+    commercial_use: yes
+    type: mendeley
+    fetch: auto
+    mendeley_id: 378c69nwk5
+    mendeley_version: 1
+    images: 3000
+    domain: field
+    crops: [grape]
+    notes: >-
+      2.9 GB bitta arxiv (raw + augmented). Augmented papka olinmaydi. Sinflar: Healthy, Brown Spot, Mites, Black Rot,
+      Downy Mildew — uzum soxta un-shudringi uchun yagona manba.
+
+  - id: tomato-pakistan
+    name: Tomato Leaf Disease Classification Dataset in Pakistan
+    page: https://data.mendeley.com/datasets/3mbnb82mxd/2
+    tier: A
+    license: CC-BY-4.0
+    commercial_use: yes
+    type: mendeley
+    fetch: auto
+    mendeley_id: 3mbnb82mxd
+    mendeley_version: 2
+    images: 830               # "Dataset (raw)"; sahifadagi 7200 augmentatsiyani ham o'z ichiga oladi (olinmaydi)
+    domain: field
+    crops: [tomato]
+    notes: Dala, smartfon, tabiiy yorug'lik. Early/Late Blight, Septoria, Leaf Mold, TYLCV, Healthy.
+
+  - id: tomato-dil
+    name: Tomato leaf diseases (Khagan, Bangladesh)
+    page: https://data.mendeley.com/datasets/93h9p62kg4/1
+    tier: A
+    license: CC-BY-4.0
+    commercial_use: yes
+    type: mendeley
+    fetch: auto
+    mendeley_id: 93h9p62kg4
+    mendeley_version: 1
+    images: 2627
+    domain: field
+    crops: [tomato]
+    notes: Alohida fayllar — Mendeley "Download All" arxivi orqali olinadi (xesh e'lon qilinmagan). 10 sinf.
+
+  - id: potato-uncontrolled
+    name: Potato Leaf Disease Dataset in Uncontrolled Environment (Central Java)
+    page: https://data.mendeley.com/datasets/ptz377bwb8/1
+    tier: A
+    license: CC-BY-4.0
+    commercial_use: yes
+    type: mendeley
+    fetch: auto
+    mendeley_id: ptz377bwb8
+    mendeley_version: 1
+    images: 3076
+    domain: field
+    crops: [potato]
+    notes: Nazoratsiz muhit, 7 sinf (bacteria, fungi, healthy, nematode, pest, phytophthora, virus) — umumiy sinflar.
+
+  - id: potato-holeta
+    name: Potato Leaf (Healthy and Late Blight), Holeta, Ethiopia
+    page: https://data.mendeley.com/datasets/v4w72bsts5/2
+    tier: A
+    license: CC-BY-4.0
+    commercial_use: yes
+    type: mendeley
+    fetch: auto
+    mendeley_id: v4w72bsts5
+    mendeley_version: 2
+    images: 426
+    domain: field
+    crops: [potato]
+
+  - id: cucumber-bd
+    name: Cucumber Disease Recognition Dataset (Sultana et al.)
+    page: https://data.mendeley.com/datasets/y6d3z6f8z9/1
+    tier: A
+    license: CC-BY-4.0
+    commercial_use: yes
+    type: mendeley
+    fetch: auto
+    mendeley_id: y6d3z6f8z9
+    mendeley_version: 1
+    images: 1280                 # faqat "Original Image.zip"; "Augmented Image.zip" (6400) olinmaydi
+    domain: field
+    crops: [cucumber]
+
+  - id: wheat-ethiopia
+    name: Wheat Leaf Dataset (Holeta, Ethiopia)
+    page: https://data.mendeley.com/datasets/wgd66f8n6h/1
+    tier: A
+    license: CC-BY-4.0
+    commercial_use: yes
+    type: mendeley
+    fetch: auto
+    mendeley_id: wgd66f8n6h
+    mendeley_version: 1
+    images: 407
+    domain: field
+    crops: [wheat]
+    notes: Sariq zang (stripe rust), septorioz, sog'lom. .rar — ochish uchun 7-Zip / bsdtar.
+
+  - id: wheat-iari-rust
+    name: Wheat leaf rust image dataset (IARI) — faqat leaf rust qismi
+    page: https://data.mendeley.com/datasets/th422bg4yd/1
+    tier: A
+    license: CC-BY-4.0
+    commercial_use: yes
+    type: mendeley
+    fetch: auto
+    mendeley_id: th422bg4yd
+    mendeley_version: 1
+    allow_patterns: ["WheatLeafRust.zip"]   # azot tanqisligi qismi kerak emas
+    images: 859
+    domain: lab               # dalada uzilgan barg, lekin qora fonda suratga olingan — faqat pretrain (2-qoida)
+    crops: [wheat]
+
+  - id: cotton-sarcld
+    name: "SAR-CLD-2024: A Comprehensive Dataset for Cotton Leaf Disease Detection"
+    page: https://data.mendeley.com/datasets/b3jy2p6k8w/2
+    tier: A
+    license: CC-BY-4.0
+    commercial_use: yes
+    type: mendeley
+    fetch: auto
+    mendeley_id: b3jy2p6k8w
+    mendeley_version: 2
+    images: 2137
+    domain: field
+    crops: [cotton]
+
+  - id: cotton-5class
+    name: Cotton Leaf Image Dataset for Disease Classification
+    page: https://data.mendeley.com/datasets/t9hgvk2h9p/1
+    tier: A
+    license: CC-BY-4.0
+    commercial_use: yes
+    type: mendeley
+    fetch: auto
+    mendeley_id: t9hgvk2h9p
+    mendeley_version: 1
+    images: 1373
+    domain: field
+    crops: [cotton]
+    notes: Vertitsillyoz so'lish (Verticillium wilt) bor — g'o'za uchun muhim.
+
+  - id: cotton-severity
+    name: Cotton Leaf Disease Dataset with Severity Levels
+    page: https://data.mendeley.com/datasets/74jsdxtmx2/3
+    tier: A
+    license: CC-BY-4.0
+    commercial_use: yes
+    type: mendeley
+    fetch: auto
+    mendeley_id: 74jsdxtmx2
+    mendeley_version: 3
+    domain: field
+    crops: [cotton]
+    labels: {source: folder, level: 1}   # Cotton-Original/<kasallik>/<mild|moderate|critical>/*.jpg
+
+  - id: eggplant-curated
+    name: "A Curated Dataset of Eggplant Leaves: Healthy Specimens and Six Major Disease Conditions"
+    page: https://data.mendeley.com/datasets/jv6tnm4t5c/1
+    tier: A
+    license: CC-BY-4.0
+    commercial_use: yes
+    type: mendeley
+    fetch: auto
+    mendeley_id: jv6tnm4t5c
+    mendeley_version: 1
+    images: 1400
+    domain: field
+    crops: [eggplant]
+    notes: >-
+      "Eggplant Disease Recognition Dataset" (r3tb5mzn4d v2, Original Images) bilan bayt-bayt bir xil (1374 rasm) —
+      o'sha nusxa qo'shilmadi. 7 sinf, lekin faqat Healthy ensiklopediyadagi kasallikka mos keladi.
+
+  # ------------------------------------------------------------------ Tier B — egasining qarori kerak
+  - id: plantdoc
+    name: PlantDoc (Singh et al., 2020)
+    page: https://github.com/pratikkayal/PlantDoc-Dataset
+    tier: B                   # litsenziya CC BY 4.0, lekin rasmlar internetdan yig'ilgan — review_question
+    license: CC-BY-4.0        # 2026-12-02: repodagi LICENSE.txt (snapshot: raw/plantdoc/LICENSE_SNAPSHOT.json)
+    license_url: https://api.github.com/repos/pratikkayal/PlantDoc-Dataset/license
+    commercial_use: yes       # CC BY 4.0 tijoriy foydalanishga ruxsat beradi (mualliflik ko'rsatiladi)
+    type: url
+    fetch: auto
+    url: https://github.com/pratikkayal/PlantDoc-Dataset/archive/refs/heads/master.zip
+    filename: plantdoc-master.zip
+    md5: "da7482069002aa390b41519892c210c7"   # 2026-12-02 yuklangan nusxa (manbada md5 e'lon qilinmagan); repo o'zgarsa xato beradi
+    images: 2598                               # maqoladagi son; repoda 2573 (verify)
+    domain: field
+    include: ["*/train/**", "*/test/**"]      # ildizdagi README rasmi olinmaydi
+    crops: [apple, cherry, grape, pepper, potato, tomato]
+    review_question: >-
+      LICENSE matni rasmlarning o'zini ham qamrab oladimi (rasmlar internetdan yig'ilgan)? Tijoriy model uchun
+      mualliflikni ko'rsatish yetarlimi? Eslatma: bir xil rasmlar turli kasallik sifatida belgilangan holatlar bor.
+    notes: Dala/internet rasmlari; suv belgili va laboratoriya rasmlari bor.
+
+  - id: plant-pathology-2020
+    name: Plant Pathology 2020 — FGVC7 (Kaggle musobaqasi, olma)
+    page: https://www.kaggle.com/competitions/plant-pathology-2020-fgvc7/rules
+    tier: B
+    license: unknown          # musobaqa qoidalari (Rules) — egasi qabul qiladi va o'qiydi
+    commercial_use: unknown
+    type: kaggle
+    fetch: auto
+    kaggle_competition: plant-pathology-2020-fgvc7
+    images: 3651
+    domain: field
+    crops: [apple]
+    labels: {source: csv, csv: train.csv, image_col: image_id, onehot: [healthy, multiple_diseases, rust, scab], image_dir: images, ext: .jpg}
+    review_question: >-
+      Kaggle musobaqa qoidalari ma'lumotni musobaqadan tashqari tijoriy maqsadda ishlatishga ruxsat beradimi?
+    notes: KAGGLE_USERNAME/KAGGLE_KEY va qoidalarni qabul qilish kerak. "multiple_diseases" = noaniq (keep=0).
+
+  # ------------------------------------------------------------------ Tier C — HECH QACHON o'qitishga kirmaydi
+  - id: plantwild
+    name: PlantWild (in-the-wild multimodal plant disease)
+    page: https://huggingface.co/datasets/Voxel51/PlantWild
+    tier: C
+    license: CC-BY-NC-ND-4.0  # HF API cardData.license (2026-12-02)
+    license_url: https://huggingface.co/api/datasets/Voxel51/PlantWild
+    commercial_use: no
+    type: manual
+    fetch: manual
+    notes: NonCommercial + NoDerivatives — yuklanmaydi, faqat ro'yxat uchun.
+
+  - id: plantseg
+    name: "PlantSeg: A Large-Scale In-the-wild Dataset for Plant Disease Segmentation"
+    page: https://zenodo.org/records/13293891
+    tier: C
+    license: CC-BY-NC-ND-4.0  # Zenodo API metadata.license (2026-12-02)
+    license_url: https://zenodo.org/api/records/13293891
+    commercial_use: no
+    type: manual
+    fetch: manual
+    notes: NonCommercial + NoDerivatives — yuklanmaydi, faqat ro'yxat uchun.
