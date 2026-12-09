@@ -5,9 +5,11 @@ hududiy xavf xaritasi va agrodorixona (MVP-2). Pilot hudud — Toshkent viloyati
 
 ## Tez ishga tushirish
 
-Talablar: Docker Desktop.
+Talablar: Docker Desktop, Git.
 
 ```bash
+git clone https://github.com/Rasmiyatchi/Ko-rg-onAI.git
+cd Ko-rg-onAI
 cp .env.example .env          # Windows: copy .env.example .env
 ```
 
@@ -94,21 +96,28 @@ Lokal sozlama (2026-12-03): `DIAGNOSIS_ENGINE=hybrid`, `LOCAL_MODEL_PATH=/models
 (38 sinf, `ml/README.md`). Ishonchi yuqori bo'lsa lokal model javob beradi; o'rta bo'lsa Gemini bilan tekshiradi,
 Gemini kaliti bo'lmasa lokal natija "agronom ko'rigi" belgisi bilan qaytadi.
 
+> Model fayllari (`ml/models/*.onnx`, `*.json`) hajmi katta bo'lgani uchun gitga kiritilmaydi. Repo'ni yangi
+> klonlagan bo'lsangiz, `model_v0.1.onnx` va `model_v0.1.json` ni `ml/models/` ga qo'lda joylang yoki
+> `ml/README.md` bo'yicha qayta o'rgating. Model bo'lmasa `DIAGNOSIS_ENGINE=gemini` dan foydalaning.
+
 ## Tuzilma
 
 ```
 backend/        FastAPI, SQLAlchemy 2, Alembic, RQ worker, Telegram bot
-  app/engines/  DiagnosisEngine: gemini.py, local.py, hybrid.py, mock.py
-  app/routers/  auth, diagnoses, encyclopedia, agronomist, admin, map, chat, pharmacy, admin_pharmacy
-  app/services/ diagnosis (navbat, kesh, natija), catalog (TZ 10 qoidalari), pharmacy (buyurtma holatlari)
-  app/seed/     boshlang'ich taxonomy (draft) va demo ma'lumotlar
-  tests/        pytest (123 test)
+  app/engines/  DiagnosisEngine: gemini.py, local.py, hybrid.py, mock.py; keypool.py (Gemini kalitlari almashinuvi)
+  app/routers/  auth, diagnoses, encyclopedia, agronomist, admin, superadmin, map, chat, pharmacy,
+                admin_pharmacy, meta
+  app/services/ diagnosis (navbat, kesh, natija), catalog (TZ 10 qoidalari), pharmacy (buyurtma holatlari),
+                otp (kirish kodlari), audit (audit jurnali), runtime_settings (paneldagi sozlamalar)
+  app/seed/     boshlang'ich taxonomy (draft), 55 ekinli ensiklopediya va demo ma'lumotlar
+  tests/        pytest (127 test)
 frontend/       React 19 + Vite + TypeScript + Tailwind; i18n: uz-Latn, uz-Cyrl, ru (src/i18n)
   e2e/          Playwright (desktop + mobil)
 ml/             datasetlar (datasets.yaml, taxonomy.csv, scripts/fetch|verify|build) va o'z modelimiz:
-               train / calibrate / evaluate / export_onnx (ml/README.md)
+               train / calibrate / evaluate / export_onnx (ml/README.md); ml/docs: DATASETS.md, LICENSE_REVIEW.md
 docs/           AUDIT.md, RISKS.md, MODEL_EVAL.md
-docker-compose.yml   db, redis, backend, worker, maintenance, frontend, bot (profile)
+docker-compose.yml   db, redis, backend, worker, maintenance, frontend, mailpit (dev profile), bot (bot profile)
+CHANGELOG.md    versiyalar bo'yicha o'zgarishlar
 ```
 
 ## Testlar
